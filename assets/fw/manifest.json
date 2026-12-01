@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "published": "2026-12-01",
+  "ecu": {
+    "version": "3.00",
+    "file": "ratronic_ecu_3.00.bin",
+    "size": 142872,
+    "sha256": "665351a9bdd5fee91f27c780d4980d695e37a3fbb59f976e8bbd8dcc9d49b4cb"
+  },
+  "bridge": {
+    "version": "0.3.3",
+    "file": "ratronic_bridge_0.3.3.bin",
+    "size": 853376,
+    "sha256": "55a1e986c75adbf9f6c5dfd5bf1f6d7f7865ffa3f6ae369ed608c0272698f154"
+  }
+}
