@@ -45,6 +45,16 @@ export default `<!doctype html>
   a{color:#ffb38f}
   .test{font-size:10px;letter-spacing:.1em;color:var(--warn);border:1px solid #6b4517;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
   .empty{color:var(--muted);padding:18px 0}
+  .cap{font-size:13px;color:var(--muted);margin:0 0 8px}
+  .chart{position:relative;margin:0 0 20px}
+  .chart svg{display:block}
+  .chart text{fill:var(--muted);font-size:11px}
+  .chart .hit{fill:transparent;outline:none}
+  .chart .hit:hover,.chart .hit:focus{fill:rgba(255,255,255,.06)}
+  .tip{position:absolute;top:0;pointer-events:none;background:#0d0e0f;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:12px;line-height:1.5;white-space:nowrap;display:none;z-index:2}
+  .tip .d{color:var(--muted)}
+  .tip b{font-size:15px;margin-right:5px}
+  .tip span{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -65,6 +75,8 @@ export default `<!doctype html>
 
   <div class="panel">
     <h2>Visitors and buy clicks</h2>
+    <p class="cap">Visitors per day, last 30 days</p>
+    <div class="chart" id="chart"></div>
     <div class="scroll">
       <table>
         <thead><tr><th>Period</th><th>Visitors</th><th>Coming-soon views</th><th>Shop page views</th><th>Docs views</th><th>Buy display clicks</th><th>Buy bundle clicks</th></tr></thead>
@@ -192,7 +204,71 @@ export default `<!doctype html>
     });
     return tr;
   }
+  // Bar chart: one bar per day for the last 30 days, hover or tap a day for its numbers.
+  var SVGNS = 'http://www.w3.org/2000/svg', lastStats = null;
+  function svgEl(tag, attrs, text){
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function tipRow(tip, value, label){
+    var row = el('div'); row.appendChild(el('b', String(value))); row.appendChild(el('span', label)); tip.appendChild(row);
+  }
+  function drawChart(){
+    var s = lastStats, box = $('chart'); box.textContent = '';
+    if (!s || s.off) return;
+    var byDay = {}; s.days.forEach(function(d){ byDay[d.day] = d; });
+    var days = [], t = Date.parse(s.today);
+    for (var i = 29; i >= 0; i--) { var key = new Date(t - i * 86400000).toISOString().slice(0, 10); days.push(byDay[key] || {day: key}); }
+    var max = Math.max.apply(null, days.map(function(d){ return d.visitors || 0; }));
+    var top;
+    if (max <= 10) top = Math.max(2, max + (max % 2));
+    else { var p = Math.pow(10, Math.floor(Math.log(max) / Math.LN10)); top = [1, 2, 3, 4, 5, 6, 8, 10].map(function(m){ return m * p; }).filter(function(v){ return v >= max; })[0]; }
+    var W = Math.max(280, box.clientWidth), H = 190, L = 32, R = 6, T = 10, B = 22, plotH = H - T - B;
+    var step = (W - L - R) / days.length, bw = Math.max(2, Math.min(26, step - 2)), y0 = T + plotH;
+    var svg = svgEl('svg', {width: W, height: H, role: 'img', 'aria-label': 'Visitors per day, last 30 days'});
+    [0, top / 2, top].forEach(function(v){
+      var y = y0 - v / top * plotH;
+      svg.appendChild(svgEl('line', {x1: L, x2: W - R, y1: y, y2: y, stroke: v ? '#2a2c2f' : '#4a4d51', 'stroke-width': 1}));
+      svg.appendChild(svgEl('text', {x: L - 7, y: y + 4, 'text-anchor': 'end'}, String(v)));
+    });
+    var tip = el('div', null, 'tip');
+    var every = W < 520 ? 14 : 7;
+    days.forEach(function(d, i){
+      var v = d.visitors || 0, h = v / top * plotH, x = L + i * step + (step - bw) / 2, y = y0 - h, r = Math.min(4, bw / 2, h);
+      if (v > 0) svg.appendChild(svgEl('path', {fill: '#338ced', d:
+        'M' + x + ',' + y0 + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y +
+        'H' + (x + bw - r) + 'Q' + (x + bw) + ',' + y + ' ' + (x + bw) + ',' + (y + r) + 'V' + y0 + 'Z'}));
+      var date = new Date(d.day + 'T00:00:00Z');
+      if ((days.length - 1 - i) % every === 0) {
+        svg.appendChild(svgEl('text', {x: Math.min(x + bw / 2, W - R - 14), y: H - 6, 'text-anchor': 'middle'},
+          date.toLocaleDateString(undefined, {day: 'numeric', month: 'short', timeZone: 'UTC'})));
+      }
+      var hit = svgEl('rect', {'class': 'hit', x: L + i * step, y: T, width: step, height: plotH, tabindex: 0});
+      function show(){
+        tip.textContent = '';
+        tip.appendChild(el('div', date.toLocaleDateString(undefined, {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}), 'd'));
+        tipRow(tip, v, v === 1 ? 'visitor' : 'visitors');
+        tipRow(tip, d.shop || 0, 'shop page views');
+        tipRow(tip, (d.buy_display || 0) + (d.buy_bundle || 0), 'buy clicks');
+        tip.style.display = 'block';
+        var left = L + i * step + step / 2 + 12;
+        if (left + tip.offsetWidth > W) left = L + i * step + step / 2 - 12 - tip.offsetWidth;
+        tip.style.left = Math.max(0, left) + 'px';
+      }
+      function hide(){ tip.style.display = 'none'; }
+      hit.addEventListener('pointerenter', show); hit.addEventListener('focus', show);
+      hit.addEventListener('pointerleave', hide); hit.addEventListener('blur', hide);
+      svg.appendChild(hit);
+    });
+    box.appendChild(svg); box.appendChild(tip);
+  }
+  var resizeTimer;
+  window.addEventListener('resize', function(){ clearTimeout(resizeTimer); resizeTimer = setTimeout(drawChart, 150); });
+
   function showStats(s){
+    lastStats = s; drawChart();
     var rows = $('statRows'); rows.textContent = '';
     if (s.off) { msg('statsMsg', 'Visitor counting is not set up (no database attached to the worker).'); return; }
     msg('statsMsg', 'Days are counted in UTC. Visitors are different people per day, summed over the period.');
