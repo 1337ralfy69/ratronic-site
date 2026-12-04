@@ -5,13 +5,13 @@ compatibility_date = "2026-11-01"
 # Created with: npx wrangler kv namespace create KV   (paste the id it prints)
 [[kv_namespaces]]
 binding = "KV"
-id = "PASTE_KV_NAMESPACE_ID"
+id = "1d8546642abf4470acc4e9f22acadf83"
 
 # Visitor counts. Created with: npx wrangler d1 create ratronic-stats   (paste the database_id it prints)
 [[d1_databases]]
 binding = "DB"
 database_name = "ratronic-stats"
-database_id = "PASTE_D1_DATABASE_ID"
+database_id = "51379e99-8770-4074-b75a-56bdf398bec5"
 
 [vars]
 # Only page/click counts sent from this site are accepted.

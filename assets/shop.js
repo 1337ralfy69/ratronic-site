@@ -1,7 +1,7 @@
 // Shared by every page: where the shop worker lives, and anonymous page/click counting.
 // Set the address after deploying /worker, e.g. 'https://ratronic-shop.YOURNAME.workers.dev' (no trailing slash).
 // While it is empty nothing is counted.
-window.RATRONIC_SHOP = '';
+window.RATRONIC_SHOP = 'https://ratronic-shop.ratronic.workers.dev';
 
 // Counts only: no cookies, nothing stored about the visitor.
 // Open any page once with ?notrack=1 to stop this browser being counted (?notrack=0 undoes it).
