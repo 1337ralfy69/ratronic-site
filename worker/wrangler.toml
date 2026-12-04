@@ -1,0 +1,26 @@
+name = "ratronic-shop"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Created with: npx wrangler kv namespace create KV   (paste the id it prints)
+[[kv_namespaces]]
+binding = "KV"
+id = "PASTE_KV_NAMESPACE_ID"
+
+# Visitor counts. Created with: npx wrangler d1 create ratronic-stats   (paste the database_id it prints)
+[[d1_databases]]
+binding = "DB"
+database_name = "ratronic-stats"
+database_id = "PASTE_D1_DATABASE_ID"
+
+[vars]
+# Only page/click counts sent from this site are accepted.
+SITE_ORIGIN = "https://ratronic.com"
+# The Stripe Payment Links behind the two buy buttons. Swap for the live links at launch.
+LINK_DISPLAY_URL = "https://buy.stripe.com/test_3cI7sM3cM7hh8qk4ya18c00"
+LINK_BUNDLE_URL = "https://buy.stripe.com/test_3cIcN6cNmcBB4a48Oq18c01"
+
+# Secrets, set with `npx wrangler secret put NAME` (never in this file):
+#   ADMIN_PASSWORD         password for /admin (any username)
+#   STRIPE_SECRET_KEY      restricted key: Checkout Sessions = Read, Payment Links = Write
+#   STRIPE_WEBHOOK_SECRET  signing secret (whsec_...) of the webhook endpoint

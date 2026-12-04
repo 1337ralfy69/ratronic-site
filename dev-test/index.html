@@ -279,6 +279,19 @@
   .btn .eur{font-weight:700;font-size:inherit}
   .btn:hover{color:#1a0700}
   .btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,235,215,.4),inset 0 2px 4px rgba(110,25,0,.4),0 0 0 1px #3b1202,0 0 0 1px #250b01,0 2px 4px rgba(0,0,0,.5)}
+  /* stock line under the price, and the dead key when sold out */
+  .stock{min-height:18px;margin:8px 0 2px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
+  .stock::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#2a2b2e;box-shadow:0 0 0 1.5px #070708}
+  .stock:empty::before{display:none}
+  .stock.in{color:#bfe9d2}
+  .stock.in::before{background:#3ddc84;box-shadow:0 0 0 1.5px #070708,0 0 8px rgba(61,220,132,.8)}
+  .stock.low{color:#ffd2a0}
+  .stock.low::before{background:#ffa53d;box-shadow:0 0 0 1.5px #070708,0 0 8px rgba(255,165,61,.8)}
+  .stock.out{color:#8a8c90}
+  .btn.off,.btn.off:hover,.btn.off:active{
+    background:linear-gradient(180deg,#4a4c50,#333538);color:#9a9ca0;text-shadow:none;cursor:not-allowed;pointer-events:none;transform:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px #0b0c0d,0 2px 0 1px #060607;
+  }
   /* pale rubber keypad keys for the step numbers */
   .step::before{
     font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:17px;color:#2a2d29;text-shadow:0 1px 0 rgba(255,255,255,.5);
@@ -372,10 +385,11 @@
     <h2>Pricing</h2>
     <p class="lead">Two versions. Prices include VAT, shipping is added at checkout depending on where you are. Card or PayPal.</p>
     <div class="plans">
-      <div class="plan">
+      <div class="plan" data-stock="display">
         <div class="tag">Display</div>
         <h3>Van Display</h3>
         <div class="price">199 &euro; <small>+ shipping</small></div>
+        <div class="stock" aria-live="polite"></div>
         <ul>
           <li>The display unit, fits the original clock opening</li>
           <li>OEM-style button that matches the T3 dash</li>
@@ -386,10 +400,11 @@
         </ul>
         <a class="btn" href="https://buy.stripe.com/test_3cI7sM3cM7hh8qk4ya18c00">Buy display &middot; 199 <span class="eur">&euro;</span></a>
       </div>
-      <div class="plan best">
+      <div class="plan best" data-stock="bundle">
         <div class="tag">Display + module</div>
         <h3>Display + Sensor Module</h3>
         <div class="price">249 &euro; <small>+ shipping</small></div>
+        <div class="stock" aria-live="polite"></div>
         <ul>
           <li>Everything above</li>
           <li>Sensor module for extra readings, such as oil or outside temperature</li>
@@ -448,11 +463,50 @@
     &copy; 2026 Ratronic &middot; Latvia &middot; <a href="mailto:ralfsvolis@gmail.com">ralfsvolis@gmail.com</a>
   </footer>
 </div>
+<script src="../assets/shop.js"></script>
 <script>
+  // Anonymous counts for the admin page: page views and presses of the two buy keys.
+  if (window.ratronicTrack) {
+    ratronicTrack('shop', 'view');
+    document.querySelectorAll('.plan[data-stock] .btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        ratronicTrack('shop', 'buy_' + btn.closest('.plan').getAttribute('data-stock'));
+      });
+    });
+  }
+
   if (new URLSearchParams(location.search).get('paid') === '1') {
     document.getElementById('thanks').classList.add('show');
     history.replaceState(null, '', location.pathname);
   }
+
+  // Stock: displays and sensor modules on the shelf. The bundle needs one of each.
+  // Sold out = the buy key goes dead. If stock cannot be read, the buttons are left working.
+  // Read from the shop worker once its address is set in assets/shop.js (then delete
+  // assets/stock.json); until then from the hand-edited assets/stock.json.
+  var STOCK_URL = window.RATRONIC_SHOP ? window.RATRONIC_SHOP + '/stock' : '../assets/stock.json';
+  fetch(STOCK_URL, {cache: 'no-store'})
+    .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    .then(function(s){
+      var d = Math.max(0, parseInt(s.display, 10) || 0), m = Math.max(0, parseInt(s.module, 10) || 0);
+      var left = {display: d, bundle: Math.min(d, m)};
+      document.querySelectorAll('.plan[data-stock]').forEach(function(plan){
+        var n = left[plan.getAttribute('data-stock')];
+        var line = plan.querySelector('.stock'), btn = plan.querySelector('.btn');
+        if (n > 0) {
+          line.textContent = n <= 3 ? 'Only ' + n + ' left' : 'In stock · ' + n + ' left';
+          line.classList.add(n <= 3 ? 'low' : 'in');
+        } else {
+          line.textContent = 'Out of stock';
+          line.classList.add('out');
+          btn.removeAttribute('href');
+          btn.setAttribute('aria-disabled', 'true');
+          btn.classList.add('off');
+          btn.textContent = 'Out of stock';
+        }
+      });
+    })
+    .catch(function(){});
 
   // MFA key: cycles the header display through demo readings, like the real unit
   (function(){

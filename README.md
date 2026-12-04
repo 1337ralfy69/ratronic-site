@@ -7,4 +7,28 @@ Static site, served by GitHub Pages at https://ratronic.com (CNAME file).
 
 Deploy: push to `main`. In the repo settings, Pages -> Source: Deploy from branch `main`, folder `/ (root)`, custom domain `ratronic.com`, enforce HTTPS.
 
+Stock: `dev-test/index.html` reads how many displays and sensor modules are on the shelf (the bundle needs one of each), shows the count, and disables the buy button at 0. The source is `assets/stock.json` (edit and push by hand) until the shop worker's address is set in `assets/shop.js`, then the worker's `/stock`.
+
+## Shop worker (`worker/`)
+
+A Cloudflare Worker, deployed separately from the site (GitHub Pages does not run it).
+
+- `/admin`: password-protected page with the orders from Stripe (mark shipped, tracking note) and stock editing.
+- `/webhook`: Stripe calls it on every paid checkout; stock goes down by itself.
+- When something sells out, its Stripe Payment Link is switched off, and back on when restocked.
+
+Deploy (needs Node 22+), from `worker/`:
+
+1. `npx wrangler login`
+2. `npx wrangler kv namespace create KV` and `npx wrangler d1 create ratronic-stats`, paste the two printed ids into `wrangler.toml`
+3. `npx wrangler secret put ADMIN_PASSWORD` (long random password; any username at the login prompt)
+4. `npx wrangler secret put STRIPE_SECRET_KEY`: a restricted key from Stripe (Developers -> API keys) with Checkout Sessions = Read and Payment Links = Write
+5. `npx wrangler deploy`, note the `https://ratronic-shop.<name>.workers.dev` address
+6. In Stripe (Developers -> Webhooks) add endpoint `<address>/webhook` with events `checkout.session.completed` and `checkout.session.async_payment_succeeded`, then `npx wrangler secret put STRIPE_WEBHOOK_SECRET` with its `whsec_...` signing secret
+7. Open `<address>/admin`, set the stock, put `<address>` into `RATRONIC_SHOP` in `assets/shop.js`, and delete `assets/stock.json`
+
+Visitor counts: every page loads `assets/shop.js` and reports a page view; the shop page also reports presses of the two buy buttons. The admin page shows them per day. No cookies and nothing stored about a visitor. Open the site once with `?notrack=1` in each of your own browsers so your visits are not counted.
+
+The Payment Link URLs in `wrangler.toml` must match the buy buttons. Test links need a test-mode key and webhook; switch all three together when going live.
+
 Buy buttons: the Stripe Payment Links are in `dev-test/index.html`. If a Payment Link redirects to `https://ratronic.com/?paid=1` after checkout, point it at `https://ratronic.com/dev-test/?paid=1` while the coming-soon page is live.
