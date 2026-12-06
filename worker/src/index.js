@@ -23,8 +23,10 @@ async function getStock(env) {
   const s = (await env.KV.get('stock', 'json')) || {};
   return { display: count(s.display), module: count(s.module) };
 }
-// The bundle needs one display and one module.
-const available = (s) => ({ display: s.display, bundle: Math.min(s.display, s.module) });
+// The bundle needs one display and one module, and is only sold once BUNDLE_ON_SALE is "true"
+// in wrangler.toml. Until then its Payment Link is kept switched off.
+const bundleOnSale = (env) => env.BUNDLE_ON_SALE === 'true';
+const available = (s, env) => ({ display: s.display, bundle: bundleOnSale(env) ? Math.min(s.display, s.module) : 0 });
 
 // ---------- Stripe ----------
 async function stripe(env, method, path, params) {
@@ -62,7 +64,7 @@ async function getLinks(env) {
 async function syncLinks(env, stock) {
   try {
     const links = await getLinks(env);
-    const left = available(stock);
+    const left = available(stock, env);
     for (const key of ['display', 'bundle']) {
       await stripe(env, 'POST', '/payment_links/' + links[key].id, { active: left[key] > 0 ? 'true' : 'false' });
     }
@@ -202,7 +204,7 @@ async function authed(req, env) {
 
 async function adminState(env, linkError) {
   const stock = await getStock(env);
-  return { stock, available: available(stock), linkError: linkError || null };
+  return { stock, available: available(stock, env), bundleOnSale: bundleOnSale(env), linkError: linkError || null };
 }
 
 async function listOrders(env, after) {

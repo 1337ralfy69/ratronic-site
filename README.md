@@ -7,7 +7,7 @@ Static site, served by GitHub Pages at https://ratronic.com (CNAME file).
 
 Deploy: push to `main`. In the repo settings, Pages -> Source: Deploy from branch `main`, folder `/ (root)`, custom domain `ratronic.com`, enforce HTTPS.
 
-Stock: `dev-test/index.html` reads how many displays and sensor modules are on the shelf (the bundle needs one of each), shows the count, and disables the buy button at 0. The source is `assets/stock.json` (edit and push by hand) until the shop worker's address is set in `assets/shop.js`, then the worker's `/stock`.
+Stock: `dev-test/index.html` reads how many displays are on the shelf, shows the count, and disables the buy button at 0. The sensor module and the bundle are shown as "coming soon" and cannot be ordered: the worker keeps the bundle's Payment Link off until `BUNDLE_ON_SALE = "true"` in `worker/wrangler.toml`. Display buyers are promised a discount on the sensor module when it goes on sale (their emails are in the admin order list). The source is `assets/stock.json` (edit and push by hand) until the shop worker's address is set in `assets/shop.js`, then the worker's `/stock`.
 
 ## Shop worker (`worker/`)
 

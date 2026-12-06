@@ -19,6 +19,8 @@ SITE_ORIGIN = "https://ratronic.com"
 # The Stripe Payment Links behind the two buy buttons. Swap for the live links at launch.
 LINK_DISPLAY_URL = "https://buy.stripe.com/test_3cI7sM3cM7hh8qk4ya18c00"
 LINK_BUNDLE_URL = "https://buy.stripe.com/test_3cIcN6cNmcBB4a48Oq18c01"
+# "true" once the sensor module is ready: the bundle can then be bought (also update dev-test/index.html).
+BUNDLE_ON_SALE = "false"
 
 # Secrets, set with `npx wrangler secret put NAME` (never in this file):
 #   ADMIN_PASSWORD         password for /admin (any username)

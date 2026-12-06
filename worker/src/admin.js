@@ -122,7 +122,8 @@ export default `<!doctype html>
     $('sModule').value = s.stock.module;
     var box = $('avail'); box.textContent = '';
     [['Display', s.available.display], ['Display + module', s.available.bundle]].forEach(function(p){
-      box.appendChild(el('span', p[0] + ': ' + (p[1] > 0 ? p[1] + ' can be sold' : 'sold out, buying is off'), 'pill ' + (p[1] > 0 ? 'on' : 'off')));
+      var soon = p[0] !== 'Display' && !s.bundleOnSale;
+      box.appendChild(el('span', p[0] + ': ' + (soon ? 'coming soon, not on sale yet' : p[1] > 0 ? p[1] + ' can be sold' : 'sold out, buying is off'), 'pill ' + (p[1] > 0 ? 'on' : 'off')));
     });
     if (s.linkError) msg('stockMsg', 'Stock saved, but the Stripe links were not updated: ' + s.linkError, true);
   }
