@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ratronic Van Display</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="A modern colour display for your classic VW van. See engine temperature, revs, battery and a clock on a crisp screen, check everything from your phone, and keep your original dashboard look.">
+<meta name="description" content="A modern colour clock for the VW T3 dashboard, with battery voltage and a park level, in the original clock slot. Engine readings are an optional extra on supported engines.">
 <link rel="icon" href="../assets/logo.png">
 <style>
   :root{
@@ -292,6 +292,10 @@
   .plan.soon h3,.plan.soon .price{opacity:.6}
   .plan.soon .tag{color:var(--muted)}
   .plan li.perk{color:var(--text)}
+  .status{list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:var(--muted)}
+  .status li{margin:8px 0}
+  .status b{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .status .ok{color:#bfe9d2}.status .maybe{color:#ffd2a0}.status .no{color:#8a8c90}
   .box h3{font-family:"Michroma",sans-serif;font-weight:400;font-size:15px;letter-spacing:.03em;margin:22px 0 8px}
   .box h3:first-child{margin-top:0}
   .soon-tag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a8c90;margin-left:8px;white-space:nowrap}
@@ -361,7 +365,7 @@
   <div class="hero">
     <div>
       <h1>The MFA the <span>VW T3</span> never got</h1>
-      <p>In the 80s VW gave the Golf and Passat a multi-function display. The T3 never had one. This is that idea, forty years on, a modern bright colour screen, but keeping the retro vibe, that goes in the clock slot, shows coolant temperature, revs, fuel consumption, battery and the time, and still looks like it rolled out of Hanover with the van. We built it for our own van, for long trips, to catch an engine problem while it is still a small one, not when the van is on the hard shoulder. Friends wanted one, so here it is.</p>
+      <p>In the 80s VW gave the Golf and Passat a multi-function display. The T3 never had one. This is that idea, forty years on: a modern bright colour screen with the retro vibe, that goes in the clock slot and still looks like it rolled out of Hanover with the van. In any T3 that came with the digital clock in the instrument cluster, it is a clock that finally works, with battery voltage and a park level for when you stop for the night. On some engines it can read engine data too, as an optional extra. We built it for our own van. Friends wanted one, so here it is.</p>
       <a class="btn" href="#buy">Get one</a><span class="price-tag">199 &euro;, built and shipped from Latvia</span>
     </div>
     <div class="photo"><img src="../assets/dash-1280.jpg" srcset="../assets/dash-800.jpg 800w, ../assets/dash-1280.jpg 1280w" sizes="(max-width:760px) 100vw, 480px" alt="The Ratronic display fitted in a VW T3 dashboard, showing the clock"></div>
@@ -369,26 +373,32 @@
 
   <section id="features">
     <h2>What it does</h2>
-    <p class="lead">An old van tells you almost nothing. This fills in the gaps, without making the dash look like it came out of a different car.</p>
+    <p class="lead">First of all it is a clock that works, a battery gauge and a level for parking. All of this works in any T3 that came with the digital clock in the instrument cluster, whatever the engine, with nothing extra to connect.</p>
     <div class="grid">
-      <div class="card"><h3>Catches trouble early</h3><p>Coolant temperature, revs, fuel consumption and whatever else the engine's own electronics know, read from the diagnostic socket. A temperature creeping up over an hour is easy to spot on a screen and impossible to feel from the driver's seat.</p></div>
-      <div class="card"><h3>Plug and play</h3><p>It is the same size as the original dashboard clock and goes into the same hole. Pull the old clock out, push the display in, plug in the connectors. No cutting, no drilling, no modification, and the old clock goes back in whenever you want.</p></div>
-      <div class="card"><h3>Looks like VW made it</h3><p>The display comes with a button for flicking through the screens, designed to match the original T3 dash switches in shape, feel and finish. Sitting in the van, nothing about it looks aftermarket.</p></div>
-      <div class="card"><h3>Phone app, free updates</h3><p>The same numbers live on your phone, plus the settings: what goes on which screen, brightness. Bluetooth only, nothing to sign up for. We keep working on it, and every improvement reaches your display through the app.</p></div>
       <div class="card"><h3>A clock, finally</h3><p>Most of the time it is just a nice clock, with a background picture of your choice. Deep black screen, readable in sunlight, dims itself when you switch off. It stays on with the engine off and is correct when you come back, which is more than the original ever managed.</p></div>
       <div class="card"><h3>Battery</h3><p>Voltage and whether the alternator is charging, on every display with nothing extra connected. A tired battery shows up before it strands you somewhere.</p></div>
+      <div class="card"><h3>Park level</h3><p>Shows how level the van is standing, side to side and front to back. Handy when you stop for the night and want to sleep flat without getting out to look.</p></div>
+      <div class="card"><h3>Plug and play</h3><p>It is the same size as the original dashboard clock and goes into the same hole. Pull the old clock out, push the display in, plug in the connectors. No cutting, no drilling, no modification, and the old clock goes back in whenever you want.</p></div>
+      <div class="card"><h3>Looks like VW made it</h3><p>The display comes with a button for flicking through the screens, designed to match the original T3 dash switches in shape, feel and finish. Sitting in the van, nothing about it looks aftermarket.</p></div>
+      <div class="card"><h3>Phone app, free updates</h3><p>The settings live on your phone: what goes on which screen, the clock background, brightness. Bluetooth only, nothing to sign up for. We keep working on it, and every improvement reaches your display through the app.</p></div>
     </div>
   </section>
 
   <section id="setups">
-    <h2>What it shows</h2>
-    <p class="lead">The display works in any T3. How much it shows depends on what you connect it to, and you can start simple and add to it later.</p>
+    <h2>Engine readings, an extra</h2>
+    <p class="lead">Everything above works whatever engine you have. Engine readings are a bonus on top. They depend on your engine and are still being developed, so please do not buy the display for them unless your engine is on the tested list below.</p>
     <div class="grid">
-      <div class="card"><h3>On its own</h3><p>Just power, any van, any engine. You get the clock, battery voltage and the park level, which shows how level the van is standing when you stop for the night. No diagnostic socket and no sensor module needed.</p></div>
-      <div class="card"><h3>With the diagnostic socket</h3><p>If your engine has an ECU, such as a 1.9 TDI, a 1.8T or a Subaru swap, plug the display into its diagnostic socket and it also shows revs, coolant temperature, boost pressure, intake air temperature and fuel consumption. Engines without an ECU have nothing to read here.</p></div>
-      <div class="card"><h3>With the sensor module</h3><p>Coming soon. The module reads sensors directly: ones you fit yourself, or ones the van already has that you tap into, such as the coolant temperature sender, or revs from the ignition coil or the alternator's W terminal. This is how an engine with no ECU gets its readings.</p></div>
+      <div class="card"><h3>From the diagnostic socket</h3><p>If your engine has an ECU with a diagnostic socket, the display can read revs, coolant temperature, boost pressure, intake air temperature and fuel consumption from it.</p>
+        <ul class="status">
+          <li><b class="ok">Tested</b> 1.9 TDI (1Z)</li>
+          <li><b class="maybe">Should work, not tested yet</b> 1.9 TDI (AFN)</li>
+          <li><b class="no">Not supported yet</b> 1.8T, Subaru and other engines</li>
+        </ul>
+      </div>
+      <div class="card"><h3>No ECU, no socket</h3><p>An original T3 engine with no ECU has nothing for the display to read, so on its own it will not show revs or temperatures there. You still get the clock, battery voltage and park level. Engine readings on these engines need the sensor module, which is being tested now.</p></div>
+      <div class="card"><h3>With the sensor module</h3><p>Coming soon. The module reads sensors directly: ones you fit yourself, or ones the van already has that you tap into, such as the coolant temperature sender, or revs from the ignition coil or the alternator's W terminal. It can be used together with the diagnostic socket.</p></div>
     </div>
-    <p class="note">The diagnostic socket and the sensor module work at the same time, so on an engine with an ECU you can have both sets of readings on the screen.</p>
+    <p class="note">More engines will be added through free updates as we get to test them, but we do not promise dates. If engine readings are the reason you want one, <a href="mailto:ralfsvolis@gmail.com">write to us</a> with your engine first.</p>
   </section>
 
   <section id="install">
@@ -396,14 +406,14 @@
     <p class="lead">An hour, maybe two. Nothing is cut, drilled or modified, and it comes out again without a trace. The full wiring guides are on the <a href="docs.html">documentation page</a>, so you can read them before you order.</p>
     <div class="steps">
       <div class="step"><h3>Swap the clock</h3><p>Take the original clock out of the dash and push the display into the same opening. The button goes in next to it and looks like it was always there.</p></div>
-      <div class="step"><h3>Plug in</h3><p>Power comes from the original clock's plug in the dash, which fits straight onto the display. The display has two more connectors: one for the button, and one for the pigtail, whose loose wires go to the diagnostic link if your engine has one. The sensor module, if you have it, lives near the battery and connects with the plug in its box.</p></div>
+      <div class="step"><h3>Plug in</h3><p>Power comes from the original clock's plug in the dash, which fits straight onto the display. The display has two more connectors: one for the button, and one for the pigtail, whose loose wires are only needed if you use the engine readings. The sensor module, if you have it, lives near the battery and connects with the plug in its box.</p></div>
       <div class="step"><h3>Pair your phone</h3><p>Install the app, connect, choose what you want on the screen. That is it.</p></div>
     </div>
   </section>
 
   <section id="buy">
     <h2>Pricing</h2>
-    <p class="lead">The display is on sale now. The sensor module and the bundle are coming soon. Prices include VAT, shipping is added at checkout depending on where you are. Card or PayPal.</p>
+    <p class="lead">The display is on sale now: a clock, battery voltage and park level for any T3 with the digital clock in the cluster. The sensor module and the bundle are coming soon. Prices include VAT, shipping is added at checkout depending on where you are. Card or PayPal.</p>
     <div class="plans">
       <div class="plan best" data-stock="display">
         <div class="tag">Available now</div>
@@ -413,11 +423,12 @@
         <ul>
           <li>The display unit, fits the original clock opening</li>
           <li>OEM-style button that matches the T3 dash</li>
-          <li>Clock, battery voltage and park level in any van</li>
-          <li>Engine readings from the diagnostic socket, on engines with an ECU</li>
+          <li>Clock, battery voltage and park level, whatever the engine</li>
+          <li>For T3s with the digital clock in the cluster</li>
           <li>Your own picture behind the clock</li>
           <li>Phone app and updates</li>
           <li>Button, cables and plugs to fit it</li>
+          <li>Optional extra: engine readings, so far tested on the 1.9 TDI (1Z) only</li>
           <li class="perk">The sensor module for 99 &euro; instead of 129 &euro; when it is ready</li>
         </ul>
         <a class="btn" href="https://buy.stripe.com/test_3cI7sM3cM7hh8qk4ya18c00">Buy display &middot; 199 <span class="eur">&euro;</span></a>
@@ -479,8 +490,8 @@
 
   <section id="faq">
     <h2>Questions</h2>
-    <details><summary>What do you mean by MFA?</summary><p>The multi-function display VW put in the Golf and Passat of the time: a little readout of the clock, outside temperature, consumption and oil temperature. The T3 never got one from the factory. This gives the van the same kind of thing in the clock slot, reading from the engine's own electronics, plus revs, battery and whatever else you choose. With the sensor module you can add outside and oil temperature sensors too.</p></details>
-    <details><summary>Will it work with my van?</summary><p>Yes. In any T3 it works as a clock with battery voltage and park level, whatever the engine. For engine readings there are two ways. If the engine has an ECU with a diagnostic socket, as the usual swaps from the 1990s and 2000s do, the display reads them from there. If it does not, the sensor module reads them from sensors you fit or tap into. You can also use both together. If you are not sure, email us what engine you have and we will tell you honestly.</p></details>
+    <details><summary>What do you mean by MFA?</summary><p>The multi-function display VW put in the Golf and Passat of the time: a little readout of the clock, outside temperature, consumption and oil temperature. The T3 never got one from the factory. This gives the van the same kind of thing in the clock slot: the clock, battery voltage and a park level whatever the engine, and engine readings as an optional extra on supported engines.</p></details>
+    <details><summary>Will it work with my van?</summary><p>It fits any T3 that came with the digital clock in the instrument cluster, because it goes in that clock's place and uses its plug. If your cluster has no digital clock, it will not fit. As a clock with battery voltage and park level it works whatever the engine. Engine readings are an optional extra and depend on the engine. So far they are tested only on the 1.9 TDI (1Z). The 1.9 TDI (AFN) should work but is not tested yet, and the 1.8T, Subaru and other engines are not supported yet. Engines with no ECU will need the sensor module, which is coming soon. If engine readings matter to you, email us what engine you have before you order and we will tell you honestly.</p></details>
     <details><summary>When can I buy the sensor module?</summary><p>Soon. It is being finished and tested, and we would rather not promise a date. The display works on its own in the meantime, and the module can be added to it later. If you buy a display now, you get the module for 99 &euro; instead of 129 &euro; when it goes on sale, with the discount sent to the email address you ordered with.</p></details>
     <details><summary>Do I need to be good with electronics?</summary><p>No. Everything plugs in with the supplied connectors. If you can fit a car radio, you can fit this. Have a look at the <a href="docs.html">wiring guides</a> if you want to see exactly what goes where.</p></details>
     <details><summary>Does it need internet or a SIM card?</summary><p>No. The display and your phone talk directly over Bluetooth. Updates download to your phone when it has internet and are passed on next time you are in the van.</p></details>
@@ -493,7 +504,7 @@
     <details class="tech"><summary>Technical details, for those who want them</summary>
       <table>
         <tr><td>Display</td><td>536 x 240 AMOLED, adjustable brightness, automatic dimming with ignition off</td></tr>
-        <tr><td>Engine data</td><td>K-line, KWP1281 protocol (VW/Audi ECUs with the 2-pin or OBD2 diagnostic socket)</td></tr>
+        <tr><td>Engine data</td><td>Optional. K-line, KWP1281 protocol. Tested on the 1.9 TDI (1Z) ECU so far; other ECUs are in progress</td></tr>
         <tr><td>Connectors</td><td>The original clock's plug for power, plus two on the display: one for the button, one for the data link (LIN, CAN bus)</td></tr>
         <tr><td>Outputs</td><td>Tachometer signal output</td></tr>
         <tr><td>Sensor module</td><td>LIN bus link, analog inputs, battery voltage, ignition sense</td></tr>
