@@ -37,6 +37,20 @@
   .viewer{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:70vh;display:flex;flex-direction:column}
   .viewer object,.viewer iframe{flex:1;width:100%;border:0;min-height:70vh;background:#fff}
   .fallback{padding:24px;color:var(--muted)}
+  .guide{padding:24px 28px;overflow:auto;max-width:760px}
+  .guide h2{font-size:22px;margin:0 0 6px}
+  .guide h3{font-size:17px;margin:24px 0 6px}
+  .guide p,.guide li{color:var(--text)}
+  .guide .muted{color:var(--muted)}
+  .guide ul,.guide ol{padding-left:22px;margin:6px 0}
+  .guide li{margin:4px 0}
+  .keys{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .key{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#1b1834}
+  .key b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--accent)}
+  .key span{font-size:20px;font-weight:700}
+  .guide table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+  .guide td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top}
+  .guide td:first-child{font-family:ui-monospace,Consolas,monospace;white-space:nowrap;color:var(--accent);width:1%}
   .fallback a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;margin-top:10px}
   footer{padding:20px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
   @media (max-width:760px){
@@ -52,7 +66,7 @@
   </header>
 
   <h1>Documentation</h1>
-  <p class="lead">Wiring guides and the phone app. Pick a guide to read it here, or download the PDF to keep in the van.</p>
+  <p class="lead">Wiring guides, how to use the display, and the phone app. Pick a guide to read it here, or download the PDF to keep in the van.</p>
 
   <div class="layout">
     <div class="list" id="list">
@@ -66,6 +80,12 @@
         <strong>Sensor module wiring</strong>
         <span>Pin-by-pin guide to the two plugs: power, batteries, temperature and pressure sensors, exhaust probes and the switched outputs.</span>
         <small><a href="sensor-module-wiring.pdf" download>Download PDF</a></small>
+      </button>
+
+      <h2>Using the display</h2>
+      <button class="doc" data-src="buttons">
+        <strong>Buttons and menu</strong>
+        <span>Switching screens, opening the menu, setting the clock and brightness.</span>
       </button>
 
       <h2>Phone app</h2>
@@ -83,6 +103,54 @@
     <div class="viewer" id="viewer"></div>
   </div>
 
+  <template id="guide-buttons">
+    <div class="guide">
+      <h2>Buttons and menu</h2>
+      <p class="muted">The display has two buttons. Everything works the same way: the right button moves, the left button selects.</p>
+      <div class="keys">
+        <div class="key"><b>Left button</b><span>Select</span></div>
+        <div class="key"><b>Right button</b><span>Move</span></div>
+      </div>
+
+      <h3>Everyday use</h3>
+      <ul>
+        <li><strong>Right</strong>: next screen.</li>
+        <li><strong>Left</strong>: previous screen.</li>
+      </ul>
+
+      <h3>Open the menu</h3>
+      <p>Press and hold the <strong>right</strong> button for about 2 seconds, until the menu appears. The middle shows the current item, with the previous and next items either side.</p>
+      <ul>
+        <li><strong>Right</strong>: next item. After the last item it starts again from the first.</li>
+        <li><strong>Left</strong>: open the item in the middle.</li>
+        <li>To leave the menu, move to <strong>EXIT</strong> and press left.</li>
+      </ul>
+
+      <h3>Menu items</h3>
+      <table>
+        <tr><td>TIME</td><td>Set the clock.</td></tr>
+        <tr><td>MAIN VOLT</td><td>Correct the battery voltage reading if it differs from your meter, in 0.1 V steps, up to 2 V either way.</td></tr>
+        <tr><td>BRIGHT</td><td>Screen brightness, in 10% steps. The screen changes as you go, so you can see the result before saving.</td></tr>
+        <tr><td>LEVEL</td><td>Calibrate the level. Park on level ground first: the display takes its current position as level.</td></tr>
+        <tr><td>DIAG</td><td>Only shown when the display reads the engine through OBD2. Frees the OBD2 line so a diagnostic tool can use it. Press either button to finish.</td></tr>
+        <tr><td>RESTART</td><td>Restart the display.</td></tr>
+        <tr><td>FACTORY</td><td>Factory reset: all settings go back to how they were when it was new.</td></tr>
+        <tr><td>EXIT</td><td>Close the menu.</td></tr>
+      </table>
+
+      <h3>Changing a setting</h3>
+      <p>Inside TIME, MAIN VOLT and BRIGHT the same rule applies: <strong>right</strong> moves the highlight, <strong>left</strong> acts on what is highlighted.</p>
+      <ol>
+        <li>Press right to move between the fields, for example hour, minutes, SAVE and CANCEL, or &minus;, +, SAVE and CANCEL.</li>
+        <li>Press left to change the highlighted value. The hour and minutes count up and start again from 0 after 23 and 59.</li>
+        <li>Move to <strong>SAVE</strong> and press left to keep the change, or to <strong>CANCEL</strong> to leave it as it was.</li>
+      </ol>
+
+      <h3>Yes or no</h3>
+      <p>LEVEL, RESTART and FACTORY ask before doing anything. The answer starts on <strong>NO</strong>, so a stray press changes nothing. Press right to move to YES, then left to confirm.</p>
+    </div>
+  </template>
+
   <footer>&copy; 2026 Ratronic &middot; Latvia &middot; <a href="mailto:ralfsvolis@gmail.com">ralfsvolis@gmail.com</a></footer>
 </div>
 <script src="../assets/shop.js"></script>
@@ -92,13 +160,15 @@
   var buttons = document.querySelectorAll('.doc');
   function show(src){
     viewer.innerHTML = '';
+    buttons.forEach(function(b){ b.classList.toggle('active', b.dataset.src === src); });
+    history.replaceState(null, '', '#' + src.replace('.pdf',''));
+    var tpl = document.getElementById('guide-' + src);
+    if (tpl) { viewer.appendChild(tpl.content.cloneNode(true)); return; }
     var o = document.createElement('object');
     o.data = src + '#view=FitH';
     o.type = 'application/pdf';
     o.innerHTML = '<div class="fallback">Your browser cannot show PDFs inline.<br><a class="btn" href="' + src + '" target="_blank" rel="noopener">Open the PDF</a></div>';
     viewer.appendChild(o);
-    buttons.forEach(function(b){ b.classList.toggle('active', b.dataset.src === src); });
-    history.replaceState(null, '', '#' + src.replace('.pdf',''));
   }
   buttons.forEach(function(b){
     b.addEventListener('click', function(e){
@@ -111,8 +181,8 @@
     document.getElementById('app').scrollIntoView();
     wanted = '';
   }
-  var start = wanted ? wanted + '.pdf' : buttons[0].dataset.src;
-  if (![].some.call(buttons, function(b){ return b.dataset.src === start; })) start = buttons[0].dataset.src;
+  var known = function(s){ return [].some.call(buttons, function(b){ return b.dataset.src === s; }); };
+  var start = known(wanted) ? wanted : wanted && known(wanted + '.pdf') ? wanted + '.pdf' : buttons[0].dataset.src;
   show(start);
 </script>
 </body>
