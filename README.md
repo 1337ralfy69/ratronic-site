@@ -3,7 +3,8 @@
 Static site, served by GitHub Pages at https://ratronic.com (CNAME file).
 
 - `/` (`index.html`): coming-soon page.
-- `/dev-test/` (`dev-test/index.html`, `dev-test/docs.html`): the full product page and docs, not indexed by search engines. Shares `assets/` and `docs/` with the root.
+- `/docs/` (`docs/index.html`): public documentation page, shareable before the shop opens: the wiring PDFs and the Android app (`docs/RatronicVanDisplay.apk`). To ship a new app build, replace the `.apk` with the same name and push.
+- `/dev-test/` (`dev-test/index.html`): the full product page, not indexed by search engines. Shares `assets/` and `docs/` with the root; `dev-test/docs.html` just forwards to `/docs/`.
 
 Deploy: push to `main`. In the repo settings, Pages -> Source: Deploy from branch `main`, folder `/ (root)`, custom domain `ratronic.com`, enforce HTTPS.
 
